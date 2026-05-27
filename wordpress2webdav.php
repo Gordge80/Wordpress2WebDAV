@@ -148,14 +148,14 @@ final class WordPress2WebDAV
         ?>
         <div class="wrap">
             <h1>WordPress2WebDAV</h1>
-            <p>Erstellt versionierte WordPress-Datei- und Datenbank-Backups, teilt große Backups in ZIP-Archive auf und lädt sie per WebDAV hoch.</p>
+            <p>Creates File Backups and Database Backups, splits large backups into ZIP archives and uploads them via WebDAV.</p>
 
             <?php if (!function_exists('curl_init')) : ?>
-                <div class="notice notice-error"><p><strong>PHP cURL fehlt.</strong> Ohne cURL kann WebDAV nicht genutzt werden.</p></div>
+                <div class="notice notice-error"><p><strong>PHP cURL missing.</strong> without cURL can WebDAV not be used.</p></div>
             <?php endif; ?>
 
             <?php if (!class_exists('ZipArchive')) : ?>
-                <div class="notice notice-error"><p><strong>PHP ZipArchive fehlt.</strong> Ohne ZipArchive können keine ZIP-Backups erstellt werden.</p></div>
+                <div class="notice notice-error"><p><strong>PHP ZipArchive missing.</strong> without ZipArchive no ZIP backups can be created.</p></div>
             <?php endif; ?>
 
             <form method="post" action="options.php">
@@ -165,48 +165,48 @@ final class WordPress2WebDAV
                         <th scope="row"><label for="base_url">WebDAV Basis-URL</label></th>
                         <td>
                             <input id="base_url" name="<?php echo esc_attr(self::OPTION_KEY); ?>[base_url]" type="url" class="regular-text" value="<?php echo esc_attr((string)$settings['base_url']); ?>" placeholder="https://example.com/remote.php/dav/files/user">
-                            <p class="description">Die Basis-URL deines WebDAV-Ziels. Der Backup-Ordner wird separat unten angegeben.</p>
+                            <p class="description">The base URL of your WebDAV target. The backup folder will be specified separately below.</p>
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="username">Benutzername</label></th>
+                        <th scope="row"><label for="username">Username</label></th>
                         <td><input id="username" name="<?php echo esc_attr(self::OPTION_KEY); ?>[username]" type="text" class="regular-text" value="<?php echo esc_attr((string)$settings['username']); ?>"></td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="password">Passwort</label></th>
+                        <th scope="row"><label for="password">Password</label></th>
                         <td>
                             <input id="password" name="<?php echo esc_attr(self::OPTION_KEY); ?>[password]" type="password" class="regular-text" value="" autocomplete="new-password">
-                            <p class="description">Leer lassen, um das gespeicherte Passwort beizubehalten.</p>
+                            <p class="description">Leave empty to keep the stored password.</p>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row"><label for="remote_dir">Remote-Ordner</label></th>
                         <td>
                             <input id="remote_dir" name="<?php echo esc_attr(self::OPTION_KEY); ?>[remote_dir]" type="text" class="regular-text" value="<?php echo esc_attr((string)$settings['remote_dir']); ?>">
-                            <p class="description">Standard: <code>wordpress-backups</code>, ohne führenden Slash.</p>
+                            <p class="description">Standard: <code>wordpress-backups</code>, without Slash.</p>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row"><label for="split_mb">Split-Größe</label></th>
                         <td>
                             <input id="split_mb" name="<?php echo esc_attr(self::OPTION_KEY); ?>[split_mb]" type="number" min="50" max="2048" value="<?php echo esc_attr((string)$settings['split_mb']); ?>"> MB pro ZIP-Teil
-                            <p class="description">Empfehlung bei Shared Hosting: 250–500 MB.</p>
+                            <p class="description">Recommendation for Shared Hosting: 250–500 MB.</p>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row"><label for="backup_time">Automatische Uhrzeit</label></th>
                         <td>
                             <input id="backup_time" name="<?php echo esc_attr(self::OPTION_KEY); ?>[backup_time]" type="time" value="<?php echo esc_attr((string)$settings['backup_time']); ?>">
-                            <p class="description">Die Uhrzeit nutzt die in WordPress eingestellte Zeitzone.</p>
+                            <p class="description">The time uses the timezone set in WordPress.</p>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row">Optionen</th>
                         <td>
-                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[schedule_enabled]" type="checkbox" value="1" <?php checked((int)$settings['schedule_enabled'], 1); ?>> Tägliches automatisches Backup aktivieren</label><br>
-                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[content_only]" type="checkbox" value="1" <?php checked((int)$settings['content_only'], 1); ?>> Nur <code>wp-content</code> sichern, WordPress-Core ausschließen</label><br>
-                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[store_media]" type="checkbox" value="1" <?php checked((int)$settings['store_media'], 1); ?>> Bereits komprimierte Dateien ohne erneute ZIP-Kompression speichern</label><br>
-                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[exclude_cache]" type="checkbox" value="1" <?php checked((int)$settings['exclude_cache'], 1); ?>> Cache- und Backup-Ordner ausschließen</label>
+                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[schedule_enabled]" type="checkbox" value="1" <?php checked((int)$settings['schedule_enabled'], 1); ?>> activate automatic daily backups</label><br>
+                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[content_only]" type="checkbox" value="1" <?php checked((int)$settings['content_only'], 1); ?>> Only backup <code>wp-content</code>, exclude WordPress Core</label><br>
+                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[store_media]" type="checkbox" value="1" <?php checked((int)$settings['store_media'], 1); ?>> Store already compressed files without re-compressing to ZIP</label><br>
+                            <label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[exclude_cache]" type="checkbox" value="1" <?php checked((int)$settings['exclude_cache'], 1); ?>> Exclude cache and backup folders</label>
                         </td>
                     </tr>
                 </table>
@@ -220,17 +220,17 @@ final class WordPress2WebDAV
                 <?php submit_button('Verbindung testen', 'secondary', 'wp2webdav_test', false); ?>
             </form>
 
-            <button id="wp2webdav-start" class="button button-primary">Backup mit Fortschritt starten</button>
-            <button id="wp2webdav-cancel" class="button">Backup abbrechen</button>
+            <button id="wp2webdav-start" class="button button-primary">Start Backup with Progress</button>
+            <button id="wp2webdav-cancel" class="button">Cancel Backup</button>
 
-            <h2>Fortschritt</h2>
+            <h2>Progress</h2>
             <div style="max-width:700px;background:#ddd;height:24px;border-radius:4px;overflow:hidden;">
                 <div id="wp2webdav-bar" style="height:24px;width:0%;background:#2271b1;"></div>
             </div>
-            <p id="wp2webdav-status">Bereit.</p>
+            <p id="wp2webdav-status">Ready.</p>
             <pre id="wp2webdav-live-log" style="background:#fff;border:1px solid #ccd0d4;padding:10px;max-width:100%;height:220px;overflow:auto;"></pre>
 
-            <h2>Letztes gespeichertes Log</h2>
+            <h2>Last Saved Log</h2>
             <textarea readonly rows="16" style="width:100%;font-family:monospace;"><?php echo esc_textarea($log); ?></textarea>
         </div>
 
@@ -324,9 +324,9 @@ final class WordPress2WebDAV
         $this->ajax_guard();
 
         try {
-            $job = $this->create_backup_job('Job angelegt.');
+            $job = $this->create_backup_job('Job created.');
             update_option(self::JOB_OPTION, $job, false);
-            wp_send_json_success($this->job_response($job, 'Backup gestartet.', 1));
+            wp_send_json_success($this->job_response($job, 'Backup started.', 1));
         } catch (Throwable $e) {
             wp_send_json_error(['message' => $e->getMessage(), 'log' => []]);
         }
@@ -338,7 +338,7 @@ final class WordPress2WebDAV
 
         $job = get_option(self::JOB_OPTION, []);
         if (empty($job) || !is_array($job)) {
-            wp_send_json_error(['message' => 'Kein aktiver Backup-Job gefunden.', 'log' => []]);
+            wp_send_json_error(['message' => 'No active backup job found.', 'log' => []]);
         }
 
         try {
@@ -358,7 +358,7 @@ final class WordPress2WebDAV
 
             wp_send_json_success($this->job_response($job, $this->phase_message($job), $this->progress($job)));
         } catch (Throwable $e) {
-            $job['log'][] = 'FEHLER: ' . $e->getMessage();
+            $job['log'][] = 'ERROR: ' . $e->getMessage();
             $job['error'] = $e->getMessage();
             $job['updated_at'] = time();
             $job['log'] = $this->trim_log($job['log'] ?? []);
@@ -379,10 +379,10 @@ final class WordPress2WebDAV
         delete_option(self::JOB_OPTION);
 
         wp_send_json_success([
-            'message' => 'Backup abgebrochen.',
+            'message' => 'Backup cancelled.',
             'progress' => 0,
             'done' => true,
-            'log' => ['Backup abgebrochen.'],
+            'log' => ['Backup cancelled.'],
         ]);
     }
 
@@ -393,13 +393,13 @@ final class WordPress2WebDAV
                 return $this->dump_database_step($job);
 
             case 'scan':
-                $job['log'][] = 'Scanne WordPress-Dateien...';
+                $job['log'][] = 'Scanning WordPress files...';
                 $job['files'] = $this->scan_files(
                     !empty($settings['exclude_cache']),
                     (string)$job['tmp_dir'],
                     !empty($settings['content_only'])
                 );
-                $job['log'][] = count($job['files']) . ' Dateien gefunden.';
+                $job['log'][] = count($job['files']) . ' files found.';
                 $job['phase'] = 'zip_open';
                 return $job;
 
@@ -415,22 +415,22 @@ final class WordPress2WebDAV
                 return $this->upload_one_zip($job, $settings);
 
             case 'cleanup':
-                $job['log'][] = 'Remote-Aufbewahrung: behalte letzte ' . self::KEEP_BACKUPS . ' Backup-Sätze...';
+                $job['log'][] = 'Keep remote Backups: keep last ' . self::KEEP_BACKUPS . ' Backup-Sets...';
                 $deleted = $this->cleanup_remote_backups($settings, (string)$job['site_slug']);
-                $job['log'][] = 'Gelöschte alte Dateien: ' . $deleted;
+                $job['log'][] = 'Deleted old files: ' . $deleted;
                 $job['phase'] = 'done';
                 return $job;
 
             case 'done':
                 $job['done'] = true;
-                $job['log'][] = 'Fertig: ' . current_time('mysql');
+                $job['log'][] = 'Finished: ' . current_time('mysql');
                 if (!empty($job['tmp_dir'])) {
                     $this->delete_dir((string)$job['tmp_dir']);
                 }
                 return $job;
         }
 
-        throw new RuntimeException('Unbekannte Phase: ' . ($job['phase'] ?? ''));
+        throw new RuntimeException('Unknown phase: ' . ($job['phase'] ?? ''));
     }
 
     private function open_new_zip(array $job): array
@@ -440,7 +440,7 @@ final class WordPress2WebDAV
         $zipStatus = $archive->open($zip, ZipArchive::CREATE | ZipArchive::OVERWRITE);
 
         if ($zipStatus !== true) {
-            throw new RuntimeException('ZIP konnte nicht geöffnet werden: ' . $zip . ', Status: ' . $zipStatus);
+            throw new RuntimeException('ZIP could not be opened: ' . $zip . ', Status: ' . $zipStatus);
         }
 
         if ((int)$job['part'] === 1 && is_readable((string)$job['db_file'])) {
@@ -451,7 +451,7 @@ final class WordPress2WebDAV
 
         $job['zip_path'] = $zip;
         $job['zip_size'] = filesize($zip) ?: 0;
-        $job['log'][] = 'ZIP-Teil ' . $job['part'] . ' gestartet.';
+        $job['log'][] = 'ZIP part ' . $job['part'] . ' started.';
 
         return $job;
     }
@@ -464,14 +464,14 @@ final class WordPress2WebDAV
         $root = realpath(!empty($settings['content_only']) ? WP_CONTENT_DIR : ABSPATH);
 
         if (!$root) {
-            throw new RuntimeException('Backup-Pfad konnte nicht aufgelöst werden.');
+            throw new RuntimeException('Backup path could not be resolved.');
         }
 
         $archive = new ZipArchive();
         $zipStatus = $archive->open((string)$job['zip_path'], ZipArchive::CREATE);
 
         if ($zipStatus !== true) {
-            throw new RuntimeException('ZIP konnte nicht fortgesetzt werden. Datei: ' . basename((string)$job['zip_path']) . ', Status: ' . $zipStatus);
+            throw new RuntimeException('ZIP could not be opened. File: ' . basename((string)$job['zip_path']) . ', Status: ' . $zipStatus);
         }
 
         while ($job['file_index'] < count($job['files']) && $added < $maxFilesPerStep) {
@@ -502,11 +502,11 @@ final class WordPress2WebDAV
 
         if ($job['file_index'] >= count($job['files'])) {
             $job['created_zips'][] = $job['zip_path'];
-            $job['log'][] = 'ZIP-Teil ' . $job['part'] . ' fertig: ' . basename((string)$job['zip_path']);
+            $job['log'][] = 'ZIP part ' . $job['part'] . ' finished: ' . basename((string)$job['zip_path']);
             $job['phase'] = 'upload';
         } elseif ($job['zip_size'] >= $limitBytes) {
             $job['created_zips'][] = $job['zip_path'];
-            $job['log'][] = 'ZIP-Teil ' . $job['part'] . ' fertig: ' . basename((string)$job['zip_path']);
+            $job['log'][] = 'ZIP part ' . $job['part'] . ' finished: ' . basename((string)$job['zip_path']);
             $job['part']++;
             $job['phase'] = 'zip_open';
         }
@@ -555,7 +555,7 @@ final class WordPress2WebDAV
     {
         $root = realpath($contentOnly ? WP_CONTENT_DIR : ABSPATH);
         if (!$root) {
-            throw new RuntimeException('Backup-Pfad konnte nicht aufgelöst werden.');
+            throw new RuntimeException('Backuppath could not be resolved.');
         }
 
         $excludeParts = [
@@ -654,13 +654,13 @@ final class WordPress2WebDAV
     private function phase_message(array $job): string
     {
         return match ($job['phase'] ?? '') {
-            'db' => 'Datenbank wird gesichert... Tabelle ' . ((int)($job['db_table_index'] ?? 0) + 1) . '/' . max(1, count($job['db_tables'] ?? [])) . ', Offset ' . (int)($job['db_offset'] ?? 0),
-            'scan' => 'Dateien werden gescannt...',
-            'zip_open', 'zip_add' => 'ZIP-Teile werden erstellt...',
-            'upload' => 'ZIP-Teile werden hochgeladen...',
-            'cleanup' => 'Alte Backups werden gelöscht...',
-            'done' => 'Backup fertig.',
-            default => 'Arbeite...',
+            'db' => 'Databas is being backed up... ' . ((int)($job['db_table_index'] ?? 0) + 1) . '/' . max(1, count($job['db_tables'] ?? [])) . ', Offset ' . (int)($job['db_offset'] ?? 0),
+            'scan' => 'Files are being scanned...',
+            'zip_open', 'zip_add' => 'ZIP parts are being created...',
+            'upload' => 'ZIP parts are being uploaded...',
+            'cleanup' => 'Old backups are being deleted...',
+            'done' => 'Backup finished.',
+            default => 'working...',
         };
     }
 
@@ -679,17 +679,17 @@ final class WordPress2WebDAV
         $this->clear_stale_job_if_needed();
 
         if (get_option(self::JOB_OPTION, [])) {
-            update_option(self::LOG_OPTION, 'Automatisches Backup übersprungen: Es läuft bereits ein Backup-Job.', false);
+            update_option(self::LOG_OPTION, 'Skipped: A backup job is already running.', false);
             return;
         }
 
         if (!$this->acquire_lock('start')) {
-            update_option(self::LOG_OPTION, 'Automatisches Backup übersprungen: Start-Lock ist aktiv.', false);
+            update_option(self::LOG_OPTION, 'Skipped: Could not acquire start lock.', false);
             return;
         }
 
         try {
-            $job = $this->create_backup_job('Automatischer Cron-Job angelegt.');
+            $job = $this->create_backup_job('Automatic Cron-Job created.');
             update_option(self::JOB_OPTION, $job, false);
             update_option(self::LOG_OPTION, implode("\n", $job['log']), false);
 
@@ -697,7 +697,7 @@ final class WordPress2WebDAV
                 wp_schedule_event(time() + 30, 'wp2webdav_every_two_minutes', self::WORKER_HOOK);
             }
         } catch (Throwable $e) {
-            update_option(self::LOG_OPTION, 'FEHLER beim automatischen Backup-Start: ' . $e->getMessage(), false);
+            update_option(self::LOG_OPTION, 'ERROR starting automatic backup: ' . $e->getMessage(), false);
         } finally {
             $this->release_lock('start');
         }
@@ -737,7 +737,7 @@ final class WordPress2WebDAV
                 delete_option(self::JOB_OPTION);
             }
         } catch (Throwable $e) {
-            $job['log'][] = 'FEHLER: ' . $e->getMessage();
+            $job['log'][] = 'ERROR: ' . $e->getMessage();
             $job['updated_at'] = time();
             $job['log'] = $this->trim_log($job['log'] ?? []);
             update_option(self::JOB_OPTION, $job, false);
@@ -761,7 +761,7 @@ final class WordPress2WebDAV
 
         $tmpDir = trailingslashit($uploadDir['basedir']) . 'wp2webdav-job-' . wp_generate_password(8, false, false);
         if (!wp_mkdir_p($tmpDir)) {
-            throw new RuntimeException('Temporärer Job-Ordner konnte nicht erstellt werden.');
+            throw new RuntimeException('Temporary job directory could not be created.');
         }
 
         $siteSlug = sanitize_title(parse_url(home_url(), PHP_URL_HOST) ?: 'wordpress');
@@ -815,7 +815,7 @@ final class WordPress2WebDAV
     private function ajax_guard(): void
     {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => 'Keine Berechtigung.']);
+            wp_send_json_error(['message' => 'No Permission.']);
         }
 
         check_ajax_referer(self::AJAX_NONCE, 'nonce');
@@ -833,7 +833,7 @@ final class WordPress2WebDAV
 
             $tmp = wp_tempnam('wp2webdav-test');
             if (!$tmp) {
-                throw new RuntimeException('Temporäre Testdatei konnte nicht erstellt werden.');
+                throw new RuntimeException('Temporary test file could not be created.');
             }
 
             file_put_contents($tmp, 'test ' . gmdate('c'));
@@ -842,7 +842,7 @@ final class WordPress2WebDAV
             $this->webdav_delete($settings, $remote);
             @unlink($tmp);
 
-            return ['success' => true, 'message' => 'WebDAV-Verbindung und Schreibtest erfolgreich.'];
+            return ['success' => true, 'message' => 'WebDAV connection and write test successful.'];
         } catch (Throwable $e) {
             return ['success' => false, 'message' => $e->getMessage()];
         }
@@ -851,11 +851,11 @@ final class WordPress2WebDAV
     private function requirements_or_fail(): void
     {
         if (!function_exists('curl_init')) {
-            throw new RuntimeException('PHP cURL fehlt.');
+            throw new RuntimeException('PHP cURL is missing.');
         }
 
         if (!class_exists('ZipArchive')) {
-            throw new RuntimeException('PHP ZipArchive fehlt.');
+            throw new RuntimeException('PHP ZipArchive is missing.');
         }
     }
 
@@ -884,15 +884,15 @@ final class WordPress2WebDAV
     private function validate_settings(array $settings): void
     {
         if (empty($settings['base_url']) || empty($settings['username']) || empty($settings['password_plain'])) {
-            throw new RuntimeException('WebDAV URL, Benutzername und Passwort müssen gesetzt sein.');
+            throw new RuntimeException('WebDAV URL, username and password must be set.');
         }
 
         if (!str_starts_with((string)$settings['base_url'], 'https://')) {
-            throw new RuntimeException('Bitte HTTPS-URL verwenden.');
+            throw new RuntimeException('Please use an HTTPS URL.');
         }
 
         if (empty($settings['remote_dir'])) {
-            throw new RuntimeException('Remote-Ordner fehlt.');
+            throw new RuntimeException('Remote directory is missing.');
         }
     }
 
@@ -957,7 +957,7 @@ final class WordPress2WebDAV
                 $this->delete_dir((string)$job['tmp_dir']);
             }
             delete_option(self::JOB_OPTION);
-            update_option(self::LOG_OPTION, 'Verwaister Backup-Job wurde nach mehr als 12 Stunden entfernt.', false);
+            update_option(self::LOG_OPTION, 'Old backup job removed.', false);
             wp_clear_scheduled_hook(self::WORKER_HOOK);
         }
     }
@@ -966,7 +966,7 @@ final class WordPress2WebDAV
     {
         $ch = curl_init($this->remote_url($settings, $path));
         if (!$ch) {
-            throw new RuntimeException('cURL konnte nicht initialisiert werden.');
+            throw new RuntimeException('cURL could not be initialized.');
         }
 
         $default = [
@@ -993,7 +993,7 @@ final class WordPress2WebDAV
         curl_close($ch);
 
         if ($errno) {
-            throw new RuntimeException('cURL Fehler: ' . $error);
+            throw new RuntimeException('cURL Error: ' . $error);
         }
 
         return ['status' => $status, 'body' => (string)$response];
@@ -1003,7 +1003,7 @@ final class WordPress2WebDAV
     {
         $result = $this->curl_request($settings, 'MKCOL', $dir, [CURLOPT_TIMEOUT => 60]);
         if (!in_array($result['status'], [200, 201, 204, 301, 302, 405], true)) {
-            throw new RuntimeException('Remote-Ordner konnte nicht erstellt werden. HTTP ' . $result['status']);
+            throw new RuntimeException('Remote directory could not be created. HTTP ' . $result['status']);
         }
     }
 
@@ -1011,7 +1011,7 @@ final class WordPress2WebDAV
     {
         $fh = fopen($local, 'rb');
         if (!$fh) {
-            throw new RuntimeException('Lokale Datei konnte nicht gelesen werden.');
+            throw new RuntimeException('Local file could not be read.');
         }
 
         $result = $this->curl_request($settings, 'PUT', $remote, [
@@ -1024,7 +1024,7 @@ final class WordPress2WebDAV
         fclose($fh);
 
         if (!in_array($result['status'], [200, 201, 204], true)) {
-            throw new RuntimeException('WebDAV Upload fehlgeschlagen. HTTP ' . $result['status']);
+            throw new RuntimeException('WebDAV Upload failed. HTTP ' . $result['status']);
         }
     }
 
@@ -1032,7 +1032,7 @@ final class WordPress2WebDAV
     {
         $result = $this->curl_request($settings, 'DELETE', $remote, [CURLOPT_TIMEOUT => 60]);
         if (!in_array($result['status'], [200, 202, 204, 404], true)) {
-            throw new RuntimeException('WebDAV DELETE fehlgeschlagen. HTTP ' . $result['status']);
+            throw new RuntimeException('WebDAV DELETE failed. HTTP ' . $result['status']);
         }
     }
 
@@ -1049,7 +1049,7 @@ final class WordPress2WebDAV
         ]);
 
         if ($result['status'] !== 207) {
-            throw new RuntimeException('WebDAV Liste fehlgeschlagen. HTTP ' . $result['status']);
+            throw new RuntimeException('WebDAV List failed. HTTP ' . $result['status']);
         }
 
         $files = [];
@@ -1104,7 +1104,7 @@ final class WordPress2WebDAV
         if (empty($job['db_started'])) {
             $tables = $wpdb->get_col('SHOW TABLES');
             if (!$tables) {
-                throw new RuntimeException('Keine Datenbanktabellen gefunden.');
+                throw new RuntimeException('No database tables found.');
             }
 
             $job['db_tables'] = array_values(array_map('strval', $tables));
@@ -1114,7 +1114,7 @@ final class WordPress2WebDAV
 
             $handle = fopen((string)$job['db_file'], 'w');
             if (!$handle) {
-                throw new RuntimeException('Datenbank-Dump konnte nicht geschrieben werden.');
+                throw new RuntimeException('Database dump could not be written.');
             }
 
             fwrite($handle, "-- WordPress database backup\n");
@@ -1122,7 +1122,7 @@ final class WordPress2WebDAV
             fwrite($handle, "SET FOREIGN_KEY_CHECKS=0;\n\n");
             fclose($handle);
 
-            $job['log'][] = 'Datenbank-Dump gestartet: ' . count($job['db_tables']) . ' Tabellen.';
+            $job['log'][] = 'Database dump started: ' . count($job['db_tables']) . ' tables.';
             return $job;
         }
 
@@ -1134,14 +1134,14 @@ final class WordPress2WebDAV
             fwrite($handle, "SET FOREIGN_KEY_CHECKS=1;\n");
             fclose($handle);
 
-            $job['log'][] = 'Datenbank-Dump fertig: ' . size_format(filesize((string)$job['db_file']));
+            $job['log'][] = 'Database dump finished: ' . size_format(filesize((string)$job['db_file']));
             $job['phase'] = 'scan';
             return $job;
         }
 
         $table = (string)$tables[$tableIndex];
         if (!$this->is_safe_identifier($table)) {
-            $job['log'][] = 'Überspringe Tabelle mit ungültigem Namen: ' . $table;
+            $job['log'][] = 'Skipping table with invalid name: ' . $table;
             $job['db_table_index'] = $tableIndex + 1;
             $job['db_offset'] = 0;
             return $job;
@@ -1152,7 +1152,7 @@ final class WordPress2WebDAV
 
         $handle = fopen((string)$job['db_file'], 'a');
         if (!$handle) {
-            throw new RuntimeException('Datenbank-Dump konnte nicht fortgesetzt werden.');
+            throw new RuntimeException('Database dump could not be continued.');
         }
 
         if ($offset === 0) {
